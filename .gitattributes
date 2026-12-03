@@ -1,0 +1,14 @@
+* text=auto eol=lf
+# Sample files must stay byte for byte.
+examples/** -text
+third_party/** -text
+*.png binary
+*.ico binary
+*.webp binary
+*.dwg binary
+*.rvt binary
+*.rfa binary
+*.stl binary
+*.glb binary
+*.ktx2 binary
+*.bin binary

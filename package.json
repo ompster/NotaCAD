@@ -1,0 +1,26 @@
+{
+  "name": "notacad",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:revit": "node scripts/build-revit.mjs",
+    "build:desktop": "node scripts/build-desktop.mjs",
+    "samples": "node test/fetch-samples.mjs",
+    "test": "node test/run.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@mlightcad/libredwg-web": "0.9.7",
+    "@tauri-apps/api": "2.13.0",
+    "dxf-parser": "1.1.2",
+    "occt-import-js": "0.0.23",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.2"
+  }
+}

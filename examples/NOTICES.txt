@@ -1,0 +1,30 @@
+Sample files built into NotaCAD. They are not part of the program and keep their own licences.
+
+cone.dwg, surface.dwg, hatches.dxf: test drawings from GNU LibreDWG
+(https://github.com/LibreDWG/libredwg, commit 10b7458c1c17fba77abf55e6b04466af2bd62b28), GPL-3.0.
+
+apartment.rvt, ductwork.rvt: RE1-Architecture.rvt and RE1-Mechanical.rvt from
+https://github.com/Drshelden/IFC-ECS, MIT License, Copyright (c) 2026 Drshelden:
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute,
+  sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions: The above copyright notice and this
+  permission notice shall be included in all copies or substantial portions of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+  NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+desk.rfa: familyDocumentTests.rfa from https://github.com/DynamoDS/DynamoRevit, Apache License 2.0
+(the licence text is included in these notices under rvt-rs).
+
+bearing-housing.step, assembly.step: samples from https://www.cadprops.com/examples/, dedicated to the
+public domain (CC0 1.0). bearing-housing.stl and bearing-housing.obj were converted from the former.
+
+vase.igs: made for NotaCAD by scripts/make-examples.mjs.
+
+StainedGlassLamp: "Stained Glass Lamp", (c) 2021 Wayfair, model by Eric Chadwick, from
+https://github.com/KhronosGroup/glTF-Sample-Assets, Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). Unchanged.

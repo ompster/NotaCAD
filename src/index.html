@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="studio">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NotaCAD</title>
+<link rel="icon" href="__FAVICON__">
+<style>__CSS__</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 20 20"><path d="M2.5 15.5v-10a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-12a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><rect x="7.5" y="7.5" width="5" height="5" rx=".5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 20 20"><path d="M3 3h14v14H3zM3 7.7h14M3 12.3h14M7.7 3v14M12.3 3v14"/></symbol>
+  <symbol id="i-ghost" viewBox="0 0 20 20"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6zM3.5 6 10 9.5 16.5 6M10 9.5v8"/><path d="M10 2.5v7M3.5 14 10 9.5l6.5 4.5" stroke-dasharray="1.5 2"/></symbol>
+  <symbol id="i-measure" viewBox="0 0 20 20"><path d="m2.8 13.6 10.8-10.8 3.6 3.6L6.4 17.2zM6 10.4 7.8 12.2M8.4 8l1.2 1.2M10.8 5.6l1.8 1.8"/></symbol>
+  <symbol id="i-section" viewBox="0 0 20 20"><path d="M4 6.5 10 3l6 3.5v7L10 17l-6-3.5z"/><path d="M2 11.8 18 8.2" stroke-dasharray="3 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 9v5M10 6.2v.2"/></symbol>
+  <symbol id="i-samples" viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img class="logo on-light" src="__LOGO__" alt="NotaCAD"><img class="logo on-dark" src="__LOGO_DARK__" alt="NotaCAD"></div>
+  <button id="open" type="button" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span>Open file</span></button>
+  <span id="status" role="status">Drop a file anywhere, or use Open file.</span>
+  <button id="samples" type="button" class="quiet" title="Open a sample file"><svg class="icon" aria-hidden="true"><use href="#i-samples"/></svg><span>Samples</span></button>
+  <button id="theme" type="button" class="quiet" title="Switch theme (T)"><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg><span>Theme</span></button>
+  <button id="about" type="button" class="quiet" title="About and licences" aria-label="About and licences"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></button>
+  <input id="file" type="file" multiple hidden>
+</header>
+<main>
+  <nav id="tools" aria-label="View tools">
+  <div class="group">
+    <button id="fit" type="button" title="Fit to view (F)" aria-label="Fit" disabled><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg><span>Fit</span></button>
+  </div>
+  <div class="group views" role="group" aria-label="Standard views">
+    <button type="button" data-view="iso" disabled>Iso</button>
+    <button type="button" data-view="top" disabled>Top</button>
+    <button type="button" data-view="front" disabled>Front</button>
+    <button type="button" data-view="side" disabled>Side</button>
+  </div>
+  <div class="group">
+    <button id="grid" type="button" aria-pressed="true" title="Grid and rulers (G)" aria-label="Grid" disabled><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Grid</span></button>
+    <button id="ghost" type="button" aria-pressed="false" title="See through surfaces" aria-label="See through" disabled><svg class="icon" aria-hidden="true"><use href="#i-ghost"/></svg><span>See through</span></button>
+    <button id="measure-toggle" type="button" aria-pressed="false" title="Measure (M)" aria-label="Measure" disabled><svg class="icon" aria-hidden="true"><use href="#i-measure"/></svg><span>Measure</span></button>
+    <button id="section-toggle" type="button" aria-pressed="false" title="Section plane" aria-label="Section" disabled><svg class="icon" aria-hidden="true"><use href="#i-section"/></svg><span>Section</span></button>
+  </div>
+  </nav>
+  <div id="viewport">
+    <div id="banner" hidden><p id="banner-text"></p><button id="banner-close" type="button">Dismiss</button></div>
+    <button id="panel-show" type="button" title="Show the info panel (I)" hidden>Show info</button>
+    <div id="empty">
+      <svg class="art" viewBox="0 0 240 190" aria-hidden="true">
+        <path class="floor" d="M20 132 120 182 220 132 120 82zM45 119.5 145 169.5M70 107 170 157M95 94.5 195 144.5M45 144.5 145 94.5M70 157 170 107M95 169.5 195 119.5"/>
+        <path class="face-top" d="M120 34 172 60 120 86 68 60z"/>
+        <path class="face-left" d="M68 60 120 86v60L68 120z"/>
+        <path class="face-right" d="M172 60 120 86v60l52-26z"/>
+        <path class="axis-x" d="M58 126 110 152M55 131.5l6-11M107 157.5l6-11"/>
+        <path class="axis-y" d="M130 152 182 126M127 146.5l6 11M179 120.5l6 11"/>
+        <path class="axis-z" d="M188 60v60M182 60h12M182 120h12"/>
+      </svg>
+      <h1>Drop a CAD or BIM file here</h1>
+      <p class="muted">It opens on this computer. Nothing is uploaded.</p>
+      <p class="choices"><button id="empty-open" type="button" class="primary">Choose a file</button> <button id="empty-samples" type="button">Try a sample</button></p>
+      <ul class="formats" aria-label="Supported formats"><li>STEP</li><li>IGES</li><li>STL</li><li>OBJ</li><li>glTF</li><li>GLB</li><li>DXF</li><li>DWG</li><li>RVT</li><li>RFA</li></ul>
+      <p class="muted small">For glTF or OBJ with companion files, drop them all together.</p>
+    </div>
+    <div id="scale" class="muted" hidden></div>
+    <div id="loading">
+      <p id="loading-name">NotaCAD</p>
+      <p id="loading-stage" role="status">Starting the viewer</p>
+      <div id="loading-bar" class="busy" role="progressbar" aria-label="Loading"><div id="loading-fill"></div></div>
+      <p id="loading-detail" class="muted"></p>
+    </div>
+    <div id="drop" hidden>Release to open</div>
+    <div id="help" class="muted">Left drag: orbit. Right drag: pan. Wheel: zoom.</div>
+  </div>
+  <aside id="panel">
+    <div class="panel-head"><h2>Info</h2><button id="panel-hide" type="button" title="Hide the info panel (I)">Hide</button></div>
+    <section id="error" hidden><h2>Could not open the file</h2><p id="error-text"></p></section>
+    <section><h2>File</h2><dl id="info"></dl></section>
+    <section><h2>Overall dimensions</h2><dl id="dims"></dl><p id="units-note" class="muted"></p></section>
+    <section id="measure" hidden><h2>Measure</h2><p id="measure-hint"></p><ol id="measure-list"></ol><p id="measure-note" class="muted"></p><button id="measure-clear" type="button" hidden>Clear measurements</button></section>
+    <section id="section" hidden><h2>Section plane</h2>
+      <p class="controls"><label>Axis <select id="section-axis"><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label> <label><input id="section-flip" type="checkbox"> Keep the other side</label></p>
+      <input id="section-position" type="range" min="0" max="1000" value="750" aria-label="Section position">
+      <p id="section-value" class="muted"></p>
+    </section>
+    <section id="objects" hidden><h2>Objects</h2>
+      <p class="controls"><button id="objects-all" type="button">Show all</button> <button id="objects-hide" type="button" title="Hide selected (H)">Hide selected</button> <button id="objects-only" type="button">Only selected</button></p>
+      <p class="muted">Click something in the view or a name here to select it.</p>
+      <ul id="objects-list"></ul>
+    </section>
+    <section id="preview" hidden><h2>Picture stored in the file</h2><img id="preview-image" alt="Preview saved by Revit"><p class="muted">Saved by Revit. It is a picture, not the 3D model.</p></section>
+    <section id="revit" hidden><h2>Revit decode and export</h2><dl id="revit-info"></dl><div id="revit-lists"></div></section>
+    <section><h2>Not displayed and warnings</h2><ul id="issues"></ul></section>
+  </aside>
+</main>
+<dialog id="samples-dialog" aria-labelledby="samples-title">
+  <div class="samples-head"><div><h2 id="samples-title">Sample files</h2><p class="muted">Built in, so they work offline. Credits are in About.</p></div><button id="samples-close" type="button">Close</button></div>
+  <div id="samples-list"></div>
+</dialog>
+<dialog id="about-dialog" aria-labelledby="about-title">
+  <div class="about-head">
+    <div class="about-name">
+      <h2 id="about-title"><img class="logo on-light" src="__LOGO__" alt="NotaCAD"><img class="logo on-dark" src="__LOGO_DARK__" alt="NotaCAD"></h2>
+      <p>Version __VERSION__</p>
+      <p>By Nathan Ash</p>
+    </div>
+    <button id="about-close" type="button">Close</button>
+  </div>
+  <div class="about-facts">
+    <p>A viewer for CAD and BIM files. Your files open on this computer and nothing is uploaded.</p>
+    <dl>
+      <dt>Opens</dt><dd>STEP, IGES, STL, OBJ, glTF, GLB, DXF, DWG, RVT, RFA</dd>
+      <dt>Built with</dt><dd>three.js, GNU LibreDWG, Open CASCADE (occt-import-js), rvt-rs, dxf-parser, Draco, Basis Universal</dd>
+      <dt>Licence</dt><dd>Copyright (C) 2026 Nathan Ash. GNU GPL version 3, with no warranty.</dd>
+      <dt>Source code</dt><dd>NotaCAD-source.zip, and github.com/ompster/NotaCAD. If you pass the viewer on, pass the source on with it.</dd>
+    </dl>
+    <p class="muted small">Not affiliated with or endorsed by Autodesk. Product and format names belong to their owners.</p>
+  </div>
+  <div class="about-bar"><h3>Licences and notices</h3><button id="about-roll" type="button">Pause</button></div>
+  <pre id="about-text" tabindex="0"></pre>
+</dialog>
+__DATA__
+<script>__APP__</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/DrunkOnJava/rvt-rs",
+  "tag": "v0.27.0",
+  "commit": "72b8b6d8e622dd1860efa7bfa76c7c0ae72c6c48",
+  "wasmBindgen": "0.2.118",
+  "licence": "Apache-2.0",
+  "reviewed": "2026-12-03"
+}

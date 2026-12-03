@@ -1,0 +1,12 @@
+{
+  "package": "@mlightcad/libredwg-web",
+  "version": "0.9.7",
+  "integrity": "sha512-Lq9V4iQo+i2EsW9Ydn0rmds8i+MGlzveLTh5lSz+1Ctqn/B+9cFpWMilwkyrQq+dNiDfpXVwDZA4wMOUO6Uqrw==",
+  "repository": "https://github.com/mlightcad/libredwg-web",
+  "tag": "v0.9.7",
+  "commit": "6238ec719b08c3f6067d90aef67b0bd574c8e818",
+  "upstream": "https://github.com/LibreDWG/libredwg",
+  "licence": "GPL-3.0",
+  "note": "The integrity hash pins the exact package; the build uses its prebuilt WebAssembly. Tag and commit are the GitHub release of the same version; the npm package itself records no commit.",
+  "reviewed": "2026-12-03"
+}

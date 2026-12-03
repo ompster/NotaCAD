@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NotaCAD: an offline CAD and BIM viewer for Windows</title>
+<meta name="description" content="Open DWG, DXF, Revit, STEP, IGES, STL, OBJ and glTF files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/logo.png" alt="NotaCAD" width="158" height="38">
+    <nav aria-label="Page"><a href="#formats">Formats</a><a href="#features">What it does</a><a href="#download">Download</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Open the drawing.<br><em>Skip the CAD suite.</em></h1>
+      <p>NotaCAD shows CAD and BIM files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-setup.exe">Download for Windows</a>
+        <a class="button plain" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a>
+      </div>
+    </div>
+
+    <img class="screen" src="img/hero.webp" width="1800" height="1140" alt="NotaCAD showing a Revit model of an apartment, with rulers along its width, height and depth">
+
+    <ul id="formats" class="formats" aria-label="File formats it opens"><li>DWG</li><li>DXF</li><li>RVT</li><li>RFA</li><li>STEP</li><li>IGES</li><li>STL</li><li>OBJ</li><li>glTF</li><li>GLB</li></ul>
+    <p class="caveat">Revit projects are partly reconstructed, and the Revit families tested show only their saved picture. 3D solids in DWG and DXF are approximate.</p>
+
+    <div id="features" class="features">
+      <article><img src="img/sizes.webp" width="720" height="468" alt="A bearing housing with rulers" loading="lazy"><div><h2>Check sizes</h2><p>Overall dimensions, rulers, and point to point measuring that snaps to corners.</p></div></article>
+      <article><img src="img/drawings.webp" width="720" height="468" alt="A 2D drawing of hatch patterns" loading="lazy"><div><h2>Read drawings</h2><p>DWG and DXF by layer. Switch off what you do not need, or cut a section through a model.</p></div></article>
+      <article><img src="img/lamp.webp" width="720" height="468" alt="A textured model of a stained glass lamp" loading="lazy"><div><h2>Works offline</h2><p>No account, no upload, no tracking. Sample files are built in, so you can try it straight away.</p></div></article>
+    </div>
+
+    <section id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Download</h2>
+      <ul class="files">
+        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-setup.exe">Windows installer</a><span>Installs for you only, no admin rights. About 31 MB.</span></li>
+        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-portable.exe">Portable app</a><span>One .exe that runs without installing. About 32 MB.</span></li>
+        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a><span>One HTML file. Save it, then open it in Edge or Chrome. About 65 MB.</span></li>
+        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-source.zip">Source code</a><span>Everything this version was built from.</span></li>
+      </ul>
+      <div class="note">
+        <h3>"Windows protected your PC"</h3>
+        <p>The app is not code signed, so Windows may warn you the first time. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+        <p>The app needs Windows 10 or 11 and uses Microsoft's WebView2, which the installer fetches if your PC does not have it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>NotaCAD 1.0.0 by Nathan Ash. Open source under the <a href="https://github.com/ompster/NotaCAD/blob/main/LICENSE">GNU GPL version 3</a>, with no warranty. <a href="https://github.com/ompster/NotaCAD">Code on GitHub</a>.</p>
+    <p>Not affiliated with or endorsed by Autodesk. Product and format names belong to their owners. Lamp model: "Stained Glass Lamp" &copy; 2021 Wayfair, by Eric Chadwick, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NotaCAD",
+  "mainBinaryName": "NotaCAD",
+  "version": "../package.json",
+  "identifier": "com.notacad.viewer",
+  "build": { "frontendDist": "web" },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "NotaCAD",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 760,
+        "minHeight": 560,
+        "center": true,
+        "maximized": true,
+        "dragDropEnabled": false,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-background-networking --disable-component-update --disable-domain-reliability --disable-sync --no-pings --proxy-server=http://127.0.0.1:9"
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Nathan Ash",
+    "copyright": "Copyright (C) 2026 Nathan Ash. GPL-3.0.",
+    "shortDescription": "Offline CAD and BIM file viewer",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": { "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico", "installerHooks": "installer.nsh" } }
+  }
+}

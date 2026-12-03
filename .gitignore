@@ -1,0 +1,14 @@
+node_modules/
+vendor/
+samples/
+test/results/
+dist/
+*.dwg
+desktop/target/
+desktop/web/
+desktop/gen/
+!examples/*
+.claude/
+.impeccable/
+test/.*
+!test/

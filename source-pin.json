@@ -1,0 +1,9 @@
+{
+  "note": "Upstream source shipped with the viewer to meet the GPL-3.0 (LibreDWG) and LGPL-2.1 (occt-import-js, Open CASCADE) licences. Paths are under vendor/upstream.",
+  "sources": [
+    { "path": "libredwg-web", "repository": "https://github.com/mlightcad/libredwg-web.git", "commit": "6238ec719b08c3f6067d90aef67b0bd574c8e818", "tag": "v0.9.7" },
+    { "path": "libredwg-web/jsmn", "repository": "https://github.com/zserge/jsmn", "commit": "85695f3d5903b1cd5b4030efe50db3b4f5f3c928" },
+    { "path": "occt-import-js", "repository": "https://github.com/kovacsv/occt-import-js.git", "commit": "c2148e54b456b571238d35cac037d304053d64b2", "tag": "0.0.23, the commit npm records for that version" },
+    { "path": "occt-import-js/occt", "repository": "https://github.com/Open-Cascade-SAS/OCCT.git", "commit": "d2abb6d844231cb8f29be6894440874a4700e4a5" }
+  ]
+}
