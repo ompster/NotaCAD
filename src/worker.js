@@ -1,7 +1,8 @@
-// Runs the two WebAssembly decoders off the UI thread. One job per worker.
+// Runs the WebAssembly decoders off the UI thread. One job per worker.
 import occtimportjs from 'occt-import-js';
 import * as rvt from 'rvt-wasm';
 import { readDwg } from './dwg/read.js';
+import { readIfc } from './ifc/read.js';
 
 const post = (msg, transfer = []) => self.postMessage(msg, transfer);
 const progress = (text, fraction) => post({ type: 'progress', text, fraction });
@@ -10,7 +11,10 @@ self.onmessage = async ({ data }) => {
   try {
     if (data.job === 'occt') await runOcct(data);
     else if (data.job === 'dwg') post({ type: 'done', drawing: await readDwg(data.wasm, data.bytes, progress) });
-    else await runRevit(data);
+    else if (data.job === 'ifc') {
+      const out = await readIfc(data.wasm, data.bytes, progress);
+      post({ type: 'done', ...out }, out.geometries.flatMap(([, g]) => [g.position.buffer, g.normal.buffer, g.index.buffer]));
+    } else await runRevit(data);
   } catch (err) {
     post({ type: 'error', message: String(err?.message ?? err) });
   }
@@ -44,7 +48,7 @@ async function runRevit({ wasm, bytes }) {
   progress('Starting the Revit engine');
   await rvt.default({ module_or_path: wasm });
 
-  const out = { type: 'done', summary: null, diagnostics: null, glb: null, failures: [] };
+  const out = { type: 'done', summary: null, diagnostics: null, ifc: null, glb: null, failures: [] };
   progress('Step 1 of 3: reading Revit file details');
   try { out.summary = rvt.quickSummary(bytes); } catch (err) { out.failures.push(`File details could not be read: ${err}`); }
 
@@ -60,7 +64,10 @@ async function runRevit({ wasm, bytes }) {
   if (model) {
     progress('Step 3 of 3: building Revit geometry');
     try { out.glb = rvt.modelToGlb(model); } catch (err) { out.failures.push(`Geometry export failed: ${err}`); }
+    // The reader's IFC export cuts door and window openings out of walls; its glTF export does not. It comes second,
+    // so the plain view is already safe if this one runs out of memory.
+    try { out.ifc = new TextEncoder().encode(rvt.modelToIfcStep(model)); } catch (err) { out.failures.push(`IFC export failed, so openings may not be cut: ${err}`); }
   }
   if (!out.summary && !out.diagnostics) throw new Error(out.failures.join(' '));
-  post(out, out.glb ? [out.glb.buffer] : []);
+  post(out, [out.ifc, out.glb].filter(Boolean).map((b) => b.buffer));
 }

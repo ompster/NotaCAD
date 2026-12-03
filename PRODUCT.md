@@ -28,14 +28,14 @@ The user opens the HTML file, then drops a model onto it or picks one. glTF and 
 
 ## Capabilities and Constraints
 
-- Formats: STEP, IGES, STL, OBJ, glTF, GLB, DXF (ASCII), DWG, Revit RVT and RFA.
+- Formats: STEP, IGES, STL, OBJ, glTF, GLB, DXF (ASCII), DWG, IFC, Revit RVT and RFA.
 - Tools: orbit, pan, zoom, fit, standard views, grid with rulers, see through, measure, section plane, objects list with show and hide.
 - Fully offline: no network requests at runtime, no telemetry, CDNs or external fonts, enforced by the Content Security Policy.
 - Revit geometry is a partial reconstruction; the Revit families tested show no 3D geometry, only their stored picture. DWG and DXF 3D solids are approximate.
 - Built as a single HTML file (`dist/NotaCAD.html`) and, since 2026-12-03, as a Windows app (Tauri; installer and portable exe in `dist/desktop/`). Unsigned by choice for now.
 - Logo supplied by the maker: `assets/notacad-logo.png`.
 - The DWG reader (LibreDWG) is GPL-3.0, so copies of the viewer are distributed under GPL-3.0. This matters because the viewer is meant for people outside the organisation.
-- Third-party licence and NOTICE files stay with the product. The rvt-rs and LibreDWG builds are pinned (`rvt-pin.json`, `dwg-pin.json`).
+- Third-party licence and NOTICE files stay with the product. The rvt-rs and LibreDWG builds are pinned (`rvt-pin.json`, `dwg-pin.json`, `ifc-pin.json`).
 - Since 2026-12-04 it is published openly: code at https://github.com/ompster/NotaCAD, website from `docs/`, downloads as GitHub releases with the matching source.
 - Decided 2026-12-03: the viewer is GPL-3.0 and is handed over as `dist/NotaCAD.zip` (`npm run package`), which holds the viewer, the licence and the matching source.
 

@@ -24,6 +24,14 @@
   ]
  },
  {
+  "format": "IFC",
+  "title": "Apartment, as IFC",
+  "note": "Revit's own export",
+  "files": [
+   "apartment.ifc"
+  ]
+ },
+ {
   "format": "RVT",
   "title": "Apartment, architecture",
   "note": "Revit, partial",

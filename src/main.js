@@ -10,6 +10,7 @@ import { loadOcct } from './loaders/occt.js';
 import { loadStl, loadObj, loadGltf } from './loaders/mesh.js';
 import { loadDxf } from './loaders/dxf.js';
 import { loadRevit } from './loaders/revit.js';
+import { loadIfc } from './loaders/ifc.js';
 import { loadDwg } from './loaders/dwg.js';
 import { cancelJob } from './worker-job.js';
 import { createLoading } from './loading.js';
@@ -17,10 +18,11 @@ import { UserError, asText, extensionOf, nextPaint } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const loading = createLoading();
-const FORMATS = { stp: 'step', step: 'step', igs: 'iges', iges: 'iges', stl: 'stl', obj: 'obj', gltf: 'gltf', glb: 'gltf', dxf: 'dxf', dwg: 'dwg', rvt: 'revit', rfa: 'revit', rte: 'revit', rft: 'revit' };
-const SUPPORTED = 'Supported: STEP, IGES, STL, OBJ, glTF, GLB, DXF (ASCII), DWG, RVT and RFA.';
+const FORMATS = { stp: 'step', step: 'step', igs: 'iges', iges: 'iges', stl: 'stl', obj: 'obj', gltf: 'gltf', glb: 'gltf', dxf: 'dxf', dwg: 'dwg', ifc: 'ifc', rvt: 'revit', rfa: 'revit', rte: 'revit', rft: 'revit' };
+const SUPPORTED = 'Supported: STEP, IGES, STL, OBJ, glTF, GLB, DXF (ASCII), DWG, IFC, RVT and RFA.';
 const REJECTED = {
-  ifc: 'IFC is not supported by this viewer.',
+  ifczip: 'Zipped IFC is not opened. Extract the .ifc file first.',
+  ifcxml: 'The XML form of IFC is not supported. Export it as a plain .ifc file.',
   '3mf': '3MF is not supported. Export as STL, OBJ or GLB.',
   nwd: 'Navisworks files are not supported.',
   skp: 'SketchUp files are not supported.',
@@ -186,7 +188,7 @@ async function open(fileList) {
 
     const format = formatFor(file);
     report.info('Format', format === 'revit' ? 'Revit' : extensionOf(file.name).toUpperCase());
-    stage(format === 'step' || format === 'iges' || format === 'dwg' || format === 'revit' ? 'Starting the decoder' : `Parsing the ${extensionOf(file.name).toUpperCase()} model`);
+    stage(format === 'step' || format === 'iges' || format === 'dwg' || format === 'ifc' || format === 'revit' ? 'Starting the decoder' : `Parsing the ${extensionOf(file.name).toUpperCase()} model`);
     await nextPaint();
     if (!isCurrent()) return;
     let model;
@@ -196,6 +198,7 @@ async function open(fileList) {
     else if (format === 'gltf') model = await loadGltf(file, companions, report, viewport?.renderer);
     else if (format === 'dxf') model = loadDxf(file, report);
     else if (format === 'dwg') model = await loadDwg(file, report, stage);
+    else if (format === 'ifc') model = await loadIfc(file, report, stage);
     else model = await loadRevit(file, report, stage);
     if (!isCurrent()) return;
     stage('Preparing the 3D view');

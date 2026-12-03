@@ -30,13 +30,13 @@ const top = 'NotaCAD source';
 const own = (path, skip) => add(at(path), `${top}/${path}`, skip);
 
 // This project.
-for (const path of ['src', 'assets', 'examples', 'scripts', 'third_party', 'build.mjs', 'package.json', 'package-lock.json', 'dwg-pin.json', 'rvt-pin.json', 'source-pin.json', 'README.md', 'RVT-RS-REVIEW.md', 'PRODUCT.md', 'LICENSE', '.gitignore', 'SOURCE.md']) own(path);
+for (const path of ['src', 'assets', 'examples', 'scripts', 'third_party', 'build.mjs', 'package.json', 'package-lock.json', 'dwg-pin.json', 'ifc-pin.json', 'rvt-pin.json', 'source-pin.json', 'README.md', 'RVT-RS-REVIEW.md', 'PRODUCT.md', 'LICENSE', '.gitignore', 'SOURCE.md']) own(path);
 own('test', (path) => path === 'test/results' || path.startsWith('test/.'));
 own('vendor/rvt-pkg');
 own('desktop', (path) => /^desktop\/(target|web|gen)$/.test(path));
 // Upstream source, without sample drawings, test models, generated logs or manuals.
 own('vendor/rvt-rs', (path) => /^vendor\/rvt-rs\/(target|corpus)$/.test(path));
-own('vendor/upstream', (path) => /^vendor\/upstream\/(libredwg-web\/test\/test-data|libredwg-web\/bindings\/javascript\/test|occt-import-js\/(test|occt\/(tests|data|dox)))$/.test(path) || /^vendor\/upstream\/libredwg-web\/examples\/.*\.(pi|log)$/.test(path) || /(^|\/)node_modules$/.test(path));
+own('vendor/upstream', (path) => /^vendor\/upstream\/(libredwg-web\/test\/test-data|web-ifc\/(tests|examples)|libredwg-web\/bindings\/javascript\/test|occt-import-js\/(test|occt\/(tests|data|dox)))$/.test(path) || /^vendor\/upstream\/libredwg-web\/examples\/.*\.(pi|log)$/.test(path) || /(^|\/)node_modules$/.test(path));
 // JavaScript packages that are compiled into the viewer.
 for (const name of ['three', 'dxf-parser', 'loglevel', '@tauri-apps/api']) add(at('node_modules', name), `${top}/linked/npm/${name}`);
 // Rust crates compiled into the Revit WebAssembly and the Windows app, as listed in third_party/.

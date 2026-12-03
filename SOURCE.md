@@ -7,8 +7,9 @@ Third-party parts keep their own licences; see third_party/ and "About" in the v
 
 ## What is here
 - The viewer: src/, build.mjs, scripts/, test/.
-- vendor/upstream/: LibreDWG with its JavaScript and WebAssembly bindings (libredwg-web), occt-import-js and
-  Open CASCADE Technology, at the commits in source-pin.json. Sample drawings, test models, generated logs
+- vendor/upstream/: LibreDWG with its JavaScript and WebAssembly bindings (libredwg-web), occt-import-js,
+  Open CASCADE Technology, and web-ifc with the C++ libraries it is built from (web-ifc-libs/), at the
+  commits in source-pin.json. Sample drawings, test models, generated logs
   and manuals are left out.
 - examples/: the sample files built into the viewer, with their credits in examples/NOTICES.txt.
 - desktop/: the Windows app (Tauri), built with `npm run build:desktop`.
@@ -18,7 +19,7 @@ Third-party parts keep their own licences; see third_party/ and "About" in the v
   three.js (linked/npm/three/examples/jsm/libs/). Their upstream source is at
   https://github.com/google/draco and https://github.com/BinomialLLC/basis_universal.
 
-The DWG and STEP/IGES WebAssembly files in the viewer are the unmodified builds published in the npm
+The DWG, STEP/IGES and IFC WebAssembly files in the viewer are the unmodified builds published in the npm
 packages named in package.json. Their own build instructions are in vendor/upstream/.
 
 ## Build the viewer

@@ -40,8 +40,11 @@ async function bundle(entry) {
 
 // The DWG reader must be exactly the package that was reviewed.
 const dwgPin = JSON.parse(text('dwg-pin.json'));
-const locked = JSON.parse(text('package-lock.json')).packages[`node_modules/${dwgPin.package}`];
-if (locked.integrity !== dwgPin.integrity) throw new Error(`${dwgPin.package} does not match dwg-pin.json`);
+const ifcPin = JSON.parse(text('ifc-pin.json'));
+const { packages } = JSON.parse(text('package-lock.json'));
+for (const [pin, file] of [[dwgPin, 'dwg-pin.json'], [ifcPin, 'ifc-pin.json']]) {
+  if (packages[`node_modules/${pin.package}`].integrity !== pin.integrity) throw new Error(`${pin.package} does not match ${file}`);
+}
 
 function licences() {
   const parts = [];
@@ -66,6 +69,10 @@ file on with it.
   add(`@mlightcad/libredwg-web ${version('@mlightcad/libredwg-web')} and GNU LibreDWG (GPL-3.0), unmodified.
 Source: https://github.com/mlightcad/libredwg-web/tree/${dwgPin.commit} (${dwgPin.tag}) and https://github.com/LibreDWG/libredwg
 Because this component is built in, copies of this viewer are distributed under the GPL-3.0.`, 'third_party', 'libredwg', 'COPYING');
+  add(`web-ifc ${version('web-ifc')} (MPL-2.0), unmodified.\nSource: ${ifcPin.repository}/tree/${ifcPin.commit}`, 'node_modules', 'web-ifc', 'LICENSE.md');
+  for (const [title, file] of [['glm', 'glm'], ['earcut.hpp', 'earcut'], ['CDT', 'cdt'], ['robust geometric predicates, inside CDT', 'predicates'], ['spdlog', 'spdlog'], ['{fmt}, inside spdlog', 'fmt'], ['stduuid', 'stduuid'], ['unordered_dense', 'unordered_dense'], ['fast_float', 'fast_float'], ['tinynurbs', 'tinynurbs']]) {
+    add(`${title}, compiled into web-ifc`, 'third_party', 'web-ifc', `${file}.txt`);
+  }
   add('Draco decoder (Google) and Basis Universal transcoder (Binomial LLC), as shipped with three.js, Apache-2.0', 'third_party', 'draco-basis', 'LICENSE');
   if (withRevit) {
     const pin = JSON.parse(text('rvt-pin.json'));
@@ -98,6 +105,7 @@ const blocks = [
   data('basis-js', read(...basis, 'basis_transcoder.js')),
   data('basis-wasm', read(...basis, 'basis_transcoder.wasm')),
   data('dwg-wasm', read('node_modules', '@mlightcad', 'libredwg-web', 'wasm', 'libredwg-web.wasm')),
+  data('ifc-wasm', read('node_modules', 'web-ifc', 'web-ifc.wasm')),
   withRevit ? data('rvt-wasm', readFileSync(join(rvtDir, 'rvt_bg.wasm'))) : '',
   data('licences', Buffer.from(licences())),
 ].filter(Boolean).join('\n');

@@ -1,6 +1,15 @@
 {
-  "note": "Upstream source shipped with the viewer to meet the GPL-3.0 (LibreDWG) and LGPL-2.1 (occt-import-js, Open CASCADE) licences. Paths are under vendor/upstream.",
+  "note": "Upstream source shipped with the viewer to meet the GPL-3.0 (LibreDWG) and LGPL-2.1 (occt-import-js, Open CASCADE) licences, and web-ifc (MPL-2.0). Paths are under vendor/upstream.",
   "sources": [
+    { "path": "web-ifc-libs/fast_float", "repository": "https://github.com/fastfloat/fast_float", "commit": "dbeabeeb3e6791cb96994c2a7a084c36e62ccfb2" },
+    { "path": "web-ifc-libs/tinynurbs", "repository": "https://github.com/QuimMoya/tinynurbs", "commit": "47115cd9b6e922b27bbc4ab01fdeac2e9ea597a4" },
+    { "path": "web-ifc-libs/glm", "repository": "https://github.com/g-truc/glm", "commit": "8d1fd52e5ab5590e2c81768ace50c72bae28f2ed" },
+    { "path": "web-ifc-libs/earcut.hpp", "repository": "https://github.com/mapbox/earcut.hpp", "commit": "92acda9e2ed96ff1f910cda35de444727e9da7b0" },
+    { "path": "web-ifc-libs/CDT", "repository": "https://github.com/artem-ogre/CDT", "commit": "d66c2024ea3d7f06dca22bcbea93a8d5211ef5fb" },
+    { "path": "web-ifc-libs/spdlog", "repository": "https://github.com/gabime/spdlog", "commit": "79524ddd08a4ec981b7fea76afd08ee05f83755d" },
+    { "path": "web-ifc-libs/stduuid", "repository": "https://github.com/mariusbancila/stduuid", "commit": "3afe7193facd5d674de709fccc44d5055e144d7a" },
+    { "path": "web-ifc-libs/unordered_dense", "repository": "https://github.com/martinus/unordered_dense", "commit": "7c58a8b7a48e790fe72f6508eb3b46317cbba9d5" },
+    { "path": "web-ifc", "repository": "https://github.com/ThatOpen/engine_web-ifc.git", "commit": "43189a7d65cd6e471d3fb674939dd1844ee46ac6", "tag": "0.0.81, the commit npm records for that version" },
     { "path": "libredwg-web", "repository": "https://github.com/mlightcad/libredwg-web.git", "commit": "6238ec719b08c3f6067d90aef67b0bd574c8e818", "tag": "v0.9.7" },
     { "path": "libredwg-web/jsmn", "repository": "https://github.com/zserge/jsmn", "commit": "85695f3d5903b1cd5b4030efe50db3b4f5f3c928" },
     { "path": "occt-import-js", "repository": "https://github.com/kovacsv/occt-import-js.git", "commit": "c2148e54b456b571238d35cac037d304053d64b2", "tag": "0.0.23, the commit npm records for that version" },

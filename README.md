@@ -2,18 +2,18 @@
 
 A single HTML file that opens CAD and BIM files in Edge or Chrome with no internet connection.
 
-Download it from the [releases page](https://github.com/ompster/NotaCAD/releases/latest), or see the [website](https://ompster.github.io/NotaCAD/) (served from `docs/`; its pictures come from `node scripts/make-site-images.mjs`).
+Download it from the [releases page](https://github.com/ompster/NotaCAD/releases/latest), or see the [website](https://ompster.github.io/NotaCAD/) (served from `docs/`; its clips and pictures come from `node scripts/make-site-media.mjs`, which needs ffmpeg).
 
 Build output: `dist/NotaCAD.html`. Double-click it, then drop a file on the page.
 
 ## Status
-Proof of concept. STEP, IGES, STL, OBJ, glTF, GLB, DXF, DWG and Revit projects (.rvt) display. Revit geometry is a partial reconstruction. The Revit families (.rfa) tested show file details and no 3D geometry. Tested 2026-12-03 in Chrome 158 and Edge 158 (headless) with public sample files, including DWGs saved as R13, R14, 2000, 2004, 2007, 2010, 2013 and 2018.
+Proof of concept. STEP, IGES, STL, OBJ, glTF, GLB, DXF, DWG, IFC and Revit projects (.rvt) display. IFC is the reliable way to see a Revit model; opening a .rvt directly may be incomplete. The Revit families (.rfa) tested show file details and no 3D geometry. Tested 2026-12-03 in Chrome 158 and Edge 158 (headless) with public sample files, including DWGs saved as R13, R14, 2000, 2004, 2007, 2010, 2013 and 2018.
 
 Controls: left drag orbits, right drag pans, wheel zooms, F fits. "Grid" (or G) shows or hides a floor grid with rulers, measured from the model's lowest corner. "Theme" (or T) switches between Studio and Blueprint. "Hide" on the info panel (or I) folds it away. "See through" makes surfaces translucent so you can look inside a room or housing.
 
 - **Measure** (M): click two points. Corners snap. Shows the distance and the difference along each axis.
 - **Section**: slices the model along X, Y or Z. Cut faces are left open.
-- **Objects** (right panel): DWG and DXF by layer, STEP, IGES, OBJ and glTF by part, Revit by element type. Tick boxes show and hide; click something in the view to select it, H hides it.
+- **Objects** (right panel): DWG and DXF by layer, STEP, IGES, OBJ and glTF by part, IFC and Revit by element type. Tick boxes show and hide; click something in the view to select it, H hides it.
 - Revit files with no 3D geometry show the picture Revit saved inside them.
 
 `node test/features.mjs` checks these in Chrome and Edge; `node test/run.mjs` checks the file formats.
@@ -60,7 +60,10 @@ Then:
 
 `build:revit` checks out rvt-rs at the commit in `rvt-pin.json`, builds `rvt-wasm`, audits its WebAssembly imports for network access, and copies its LICENSE and NOTICE to `third_party/rvt-rs/`. Review notes: `RVT-RS-REVIEW.md`.
 
-`dwg-pin.json` pins the DWG reader; the build fails if the installed package differs.
+`dwg-pin.json` and `ifc-pin.json` pin the DWG and IFC readers; the build fails if an installed package differs.
+
+### Revit and IFC compared
+On the RE1 apartment (Revit 2025 `.rvt` and Autodesk Revit's own IFC2X3 export of it, from Drshelden/IFC-ECS), both views have the same overall size, 4.6937 x 3.55 x 9.359 m. The IFC view draws every element the export gives a shape (72). The direct `.rvt` view is drawn from the reader's own IFC export, which cuts door openings out of walls (its glTF export does not; that is the fallback when any element would be lost). Compared element by element on overall extents and volume, 65 of the 72 agree within 5 mm and 3%. The 7 that differ are 2 chairs left as plain boxes, 4 walls that run 15 mm or 115 mm longer, and 1 wall with about 0.06 cubic metres more material. Some colours differ, such as a balcony that is glass in the IFC and solid in the `.rvt` view.
 
 ## Test
 
@@ -82,8 +85,8 @@ The page has a Content Security Policy with `default-src 'none'`. Only the page'
 | DWG, DXF | Model space only. 3D solids and surfaces are rebuilt from ACIS data by this viewer and are approximate. Not drawn: XLINE and RAY (infinite lines), WIPEOUT, TOLERANCE, OLE objects, polygon (M x N) meshes. Pattern hatches lose their dashes. Text uses a system font, not the drawing's font. Colours come from entity and layer colours, not materials. |
 | DWG only | Lights and cameras are counted in the file details, not drawn. |
 | DXF only | ASCII only. Solids in R2013 and later DXF are stored apart from the entity and are not read (the DWG shows them). ACAD_TABLE, MLINE, MULTILEADER and ARC_DIMENSION are listed, not drawn. |
-| RVT, RFA | Partial reconstruction. Both tested families gave no 3D geometry. Details in `RVT-RS-REVIEW.md`. Confidence scores come from rvt-rs and do not measure completeness. |
-| IFC | Not supported. |
+| IFC | `.ifc` files, read with web-ifc. Tested 2026-12-04 in Chrome on IFC2X3 (up to a 70 MB Revit export, about 55 s and roughly 3 GB of browser memory), two IFC4 files and one IFC4X3 RC2 road model. A 47 MB ArchiCAD model had 69 elements missing (55 walls and 14 others; 65 of the 69 have openings cut into them and came out empty). Rooms, openings, annotations and the file's grid lines are not drawn. Elements with no drawable shape are listed. `.ifczip` and `.ifcxml` are not read. |
+| RVT, RFA | Partial reconstruction. Rooms are not drawn. Both tested families gave no 3D geometry. Details in `RVT-RS-REVIEW.md`. Confidence scores come from rvt-rs and do not measure completeness. |
 
 ## Licences
 Full texts are in the viewer under the "About" button.

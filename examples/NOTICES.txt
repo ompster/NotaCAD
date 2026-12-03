@@ -3,7 +3,7 @@ Sample files built into NotaCAD. They are not part of the program and keep their
 cone.dwg, surface.dwg, hatches.dxf: test drawings from GNU LibreDWG
 (https://github.com/LibreDWG/libredwg, commit 10b7458c1c17fba77abf55e6b04466af2bd62b28), GPL-3.0.
 
-apartment.rvt, ductwork.rvt: RE1-Architecture.rvt and RE1-Mechanical.rvt from
+apartment.ifc, apartment.rvt, ductwork.rvt: RE1-Architecture.ifc, RE1-Architecture.rvt and RE1-Mechanical.rvt from
 https://github.com/Drshelden/IFC-ECS, MIT License, Copyright (c) 2026 Drshelden:
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
   associated documentation files (the "Software"), to deal in the Software without restriction,

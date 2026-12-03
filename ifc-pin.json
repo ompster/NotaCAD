@@ -1,0 +1,9 @@
+{
+  "package": "web-ifc",
+  "version": "0.0.81",
+  "integrity": "sha512-1RV6EGpny6im7USgSXMn0HYavy4VCNZCp9UV+zfy1xffku3OBLL5DxQR475HMgs1CCfMvxG41dqGtQYAkGS5lw==",
+  "commit": "43189a7d65cd6e471d3fb674939dd1844ee46ac6",
+  "repository": "https://github.com/ThatOpen/engine_web-ifc",
+  "licence": "MPL-2.0",
+  "reviewed": "2026-12-04"
+}

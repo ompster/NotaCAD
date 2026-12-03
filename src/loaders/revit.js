@@ -3,9 +3,13 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { revitPreview } from '../cfb.js';
 import { runJob } from '../worker-job.js';
+import { byType } from '../ifc-types.js';
+import { buildIfc } from './ifc.js';
 import { UserError, nextPaint } from '../util.js';
 
 const readable = (key) => key.replace(/_/g, ' ');
+const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const IFC_TIP = 'For a fuller view, ask for an IFC export (in Revit: File, Export, IFC) and open that.';
 const LARGE_BYTES = 150 * 1024 * 1024;
 // Rust maps arrive from the decoder as JavaScript Maps; accept plain objects too.
 const entries = (m) => (m instanceof Map ? [...m] : Object.entries(m ?? {}));
@@ -32,12 +36,38 @@ export async function loadRevit(file, report, onProgress) {
 
   let object = null;
   let triangles = 0;
-  if (result.glb) {
+  if (result.ifc) {
     try {
+      // Its own step numbers would read as starting over.
+      const { info, geometries, elements } = await runJob({ job: 'ifc', bytes: result.ifc }, 'ifc-wasm', () => onProgress('Cutting door and window openings'));
+      onProgress('Drawing the model');
+      await nextPaint();
+      const built = buildIfc(geometries, elements);
+      // Only used when nothing was lost on the way. Otherwise the plain export below shows more.
+      // Elements the reader has no shape for are absent from both, so they are not a loss.
+      const lost = Object.values(info.missing).reduce((sum, n) => sum + n, 0) + info.partial;
+      if (built.triangles && lost <= (d?.exported ? shapeless(d.exported) : 0)) {
+        ({ group: object, triangles } = built);
+        if (info.rooms) report.issue(roomsNote(info.rooms));
+      }
+    } catch (err) {
+      if (err.message === 'Cancelled.') throw err;
+    }
+    if (!object && hasOpenings(d)) report.issue('Door and window openings may not be cut out of walls: not every element survived that step, so the plainer view is shown.');
+  }
+  if (!object && result.glb) {
+    try {
+      onProgress('Drawing the model');
       const manager = new THREE.LoadingManager();
       manager.setURLModifier((url) => (url.startsWith('data:') || url.startsWith('blob:') ? url : 'data:,'));
       const gltf = await new GLTFLoader(manager).parseAsync(result.glb.buffer, '');
       object = gltf.scene;
+      // A room is an empty volume. Drawn, it hazes over the building, so it is left out, as in an IFC view.
+      const rooms = [];
+      object.traverse((node) => { if (node.userData.ifcType === 'IFCSPACE') rooms.push(node); });
+      for (const room of rooms) room.removeFromParent();
+      const count = new Set(rooms.map((r) => r.userData.entityIndex ?? r.uuid)).size;
+      if (count) report.issue(roomsNote(count));
       object.traverse((node) => {
         if (!node.isMesh) return;
         const g = node.geometry;
@@ -52,47 +82,45 @@ export async function loadRevit(file, report, onProgress) {
   if (!triangles) object = null;
   report.info('Triangles', Math.round(triangles).toLocaleString());
 
-  const exported = d?.exported;
-  const boxes = exported?.bounding_box_bodies ?? 0;
   if (!object) {
     const family = /\.rfa$/i.test(file.name);
-    report.banner(`NO 3D GEOMETRY. ${family ? 'The Revit reader generally cannot rebuild family (.rfa) geometry.' : 'Nothing drawable was decoded from this file.'} Details are in the side panel.`, true);
+    report.banner(`NO 3D GEOMETRY. ${family ? 'The Revit reader generally cannot rebuild family (.rfa) geometry.' : `Nothing drawable was decoded from this file. ${IFC_TIP}`} Details are in the side panel.`, true);
   } else {
-    const parts = ['PARTIAL RECONSTRUCTION. Do not rely on this view for measurement or coordination.'];
-    if (boxes) parts.push(`${boxes.toLocaleString()} bodies are only bounding boxes.`);
-    if (d?.confidence) parts.push(`The reader rates its confidence "${readable(d.confidence.level)}" (${Math.round(d.confidence.score * 100)}%). That score does not measure how complete the model is.`);
-    report.banner(parts.join(' '));
+    report.banner(revitWarning(d));
   }
   if (!object) {
     const picture = revitPreview(file.bytes);
     if (picture) report.preview(picture);
   }
-  return { object, tree: object ? byType(object) : null, up: 'y', units: 'm', measureNote: 'This Revit view is a partial reconstruction. Do not rely on distances for design or coordination.', unitsNote: 'The Revit reader exports in metres. These are the extents of the decoded geometry only, which may not be the whole building.' };
+  return { object, tree: object ? byType(object) : null, up: 'y', units: 'm', measureNote: 'This Revit view may not match Revit. Do not rely on distances for design or coordination.', unitsNote: 'The Revit reader exports in metres. These are the extents of the decoded geometry only, which may not be the whole building.' };
 }
 
-// IFC class names that do not read well when only lower-cased.
-const TYPE_NAMES = { IFCBUILDINGELEMENTPROXY: 'Other building element', IFCCURTAINWALL: 'Curtain wall', IFCSANITARYTERMINAL: 'Sanitary fixture', IFCBUILDINGSTOREY: 'Storey', IFCWALLSTANDARDCASE: 'Wall', IFCFURNISHINGELEMENT: 'Furnishing', IFCOPENINGELEMENT: 'Opening', IFCSTAIRFLIGHT: 'Stair flight', IFCLIGHTFIXTURE: 'Light fixture', IFCFLOWTERMINAL: 'Flow terminal', IFCDUCTSEGMENT: 'Duct', IFCPIPESEGMENT: 'Pipe', IFCDUCTFITTING: 'Duct fitting', IFCPIPEFITTING: 'Pipe fitting' };
+const roomsNote = (n) => `Rooms are not drawn (${n}): they are empty volumes that would hide the building.`;
 
-// Elements grouped by their IFC class, for example "Wall (24)".
-function byType(object) {
-  const groups = new Map();
-  object.traverse((node) => {
-    const type = node.userData.ifcType;
-    if (!type) return;
-    if (!groups.has(type)) groups.set(type, []);
-    groups.get(type).push(node);
-  });
-  return [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([type, nodes]) => {
-    const plain = type.replace(/^IFC/, '').toLowerCase();
-    return { label: `${TYPE_NAMES[type] ?? `${plain[0].toUpperCase()}${plain.slice(1)}`} (${nodes.length})`, objects: nodes, children: nodes.map((n) => ({ label: n.userData.name || n.name, objects: [n] })) };
-  });
+const hasOpenings = (d) => entries(d?.exported?.by_ifc_type).some(([type, n]) => n && /^IFC(DOOR|WINDOW|OPENINGELEMENT)$/.test(type));
+
+// Elements the reader knows about but gives no shape.
+const shapeless = (e) => Math.max(0, e.building_elements - e.building_elements_with_geometry - (e.building_elements_carried_by_parts ?? 0));
+
+// Says what the reader knows is wrong. It cannot count what it never recognised. Its list of skipped
+// records includes noise, so those are not counted here; the side panel lists them.
+function revitWarning(d) {
+  const e = d?.exported;
+  const gaps = [];
+  if (e && shapeless(e)) gaps.push(plural(shapeless(e), 'element has no shape', 'elements have no shape'));
+  if (e?.bounding_box_bodies) gaps.push(plural(e.bounding_box_bodies, 'shape is a plain box', 'shapes are plain boxes'));
+  const parts = ['Revit view: check anything important against the original.'];
+  if (gaps.length) parts.push(`Known gaps: ${gaps.join(', ')}.`);
+  if (d?.skipped?.length) parts.push('Some records in the file were not read; the side panel lists them.');
+  else if (!gaps.length) parts.push('The reader reports no gaps, but cannot count what it did not recognise.');
+  return `${parts.join(' ')} ${IFC_TIP}`;
 }
 
 function describe(d, report) {
   const c = d.confidence;
   const e = d.exported;
   const rows = [
-    ['Reader confidence', c ? `${readable(c.level)} (score ${Math.round(c.score * 100)}%)` : 'not reported'],
+    ['Reader confidence', c ? `${readable(c.level)} (score ${Math.round(c.score * 100)}%, not a measure of completeness)` : 'not reported'],
     ['Typed elements', c?.has_typed_elements ? 'yes' : 'no'],
     ['Geometry decoded', c?.has_geometry ? 'yes' : 'no'],
     ['Export mode', 'scaffold (shows whatever can be decoded)'],
@@ -103,7 +131,7 @@ function describe(d, report) {
     rows.push(['Bounding-box bodies', (e.bounding_box_bodies ?? 0).toLocaleString()]);
     if (e.bounding_box_spaces) rows.push(['Bounding-box spaces', e.bounding_box_spaces.toLocaleString()]);
     rows.push(['Storeys', e.storey_count]);
-    const without = e.building_elements - e.building_elements_with_geometry - (e.building_elements_carried_by_parts ?? 0);
+    const without = shapeless(e);
     if (without > 0) report.issue(`${without.toLocaleString()} building elements have no geometry and are not displayed.`);
     if (e.bounding_box_bodies) report.issue(`${e.bounding_box_bodies.toLocaleString()} bodies are shown as bounding boxes, not their real shape.`);
   }

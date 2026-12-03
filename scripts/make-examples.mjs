@@ -24,6 +24,7 @@ const add = (format, title, note, sources) => {
 add('DWG', 'Cone', '3D solid', [[sample('libredwg', '2000-Cone.dwg'), 'cone.dwg']]);
 add('DWG', 'Road surface', '3D surfaces', [[sample('libredwg', '2004-Surface.dwg'), 'surface.dwg']]);
 add('DXF', 'Hatch patterns', '2D drawing', [[sample('libredwg', '2000-HatchEdges.dxf'), 'hatches.dxf']]);
+add('IFC', 'Apartment, as IFC', "Revit's own export", [[sample('revit-ref', 'RE1-Architecture.ifc'), 'apartment.ifc']]);
 add('RVT', 'Apartment, architecture', 'Revit, partial', [[sample('revit', 'RE1-Architecture.rvt'), 'apartment.rvt']]);
 add('RVT', 'Apartment, ductwork', 'Revit, partial', [[sample('revit', 'RE1-Mechanical.rvt'), 'ductwork.rvt']]);
 add('RFA', 'Desk family', 'Stored picture only', [[sample('revit', 'familyDocumentTests.rfa'), 'desk.rfa']]);
@@ -72,7 +73,7 @@ writeFileSync(join(out, 'NOTICES.txt'), `Sample files built into NotaCAD. They a
 cone.dwg, surface.dwg, hatches.dxf: test drawings from GNU LibreDWG
 (https://github.com/LibreDWG/libredwg, commit 10b7458c1c17fba77abf55e6b04466af2bd62b28), GPL-3.0.
 
-apartment.rvt, ductwork.rvt: RE1-Architecture.rvt and RE1-Mechanical.rvt from
+apartment.ifc, apartment.rvt, ductwork.rvt: RE1-Architecture.ifc, RE1-Architecture.rvt and RE1-Mechanical.rvt from
 https://github.com/Drshelden/IFC-ECS, MIT License, Copyright (c) 2026 Drshelden:
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
   associated documentation files (the "Software"), to deal in the Software without restriction,

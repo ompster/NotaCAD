@@ -2,7 +2,7 @@
 //   node test/desktop.mjs [path to NotaCAD.exe]
 import { chromium } from 'playwright-core';
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const exe = resolve(process.argv[2] ?? join(root, 'dist', 'desktop', 'NotaCAD-portable.exe'));
 const results = join(root, 'test', 'results');
 mkdirSync(results, { recursive: true });
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const profile = mkdtempSync(join(tmpdir(), 'notacad-test-'));
 const PORT = 9333;
 let failures = 0;
@@ -86,7 +87,7 @@ try {
   check('the file picker opens a STEP file', true);
   await page.click('#theme');
   await page.click('#about');
-  check('About shows the version and the app libraries', await page.evaluate(() => /Version 1\.0\.0/.test(document.querySelector('#about-dialog').textContent) && /tauri 2\./.test(document.querySelector('#about-text').textContent)));
+  check('About shows the version and the app libraries', await page.evaluate((v) => document.querySelector('#about-dialog').textContent.includes(`Version ${v}`) && /tauri 2\./.test(document.querySelector('#about-text').textContent), version));
   await page.screenshot({ path: join(results, 'desktop-about.png') });
   await wait(1000);
   await stop();

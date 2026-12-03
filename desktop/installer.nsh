@@ -3,6 +3,7 @@
 !macro NOTACAD_EACH_TYPE ACTION
   !insertmacro ${ACTION} ".dwg"
   !insertmacro ${ACTION} ".dxf"
+  !insertmacro ${ACTION} ".ifc"
   !insertmacro ${ACTION} ".rvt"
   !insertmacro ${ACTION} ".rfa"
   !insertmacro ${ACTION} ".step"

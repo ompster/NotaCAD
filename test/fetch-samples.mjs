@@ -14,7 +14,16 @@ const dynamo = 'https://raw.githubusercontent.com/DynamoDS/DynamoRevit/a8d3f4547
 // GPL-licensed test drawings from LibreDWG itself, pinned to one commit.
 const libredwg = (path) => ({ dir: 'libredwg', name: path.replace('/', '-'), url: `https://raw.githubusercontent.com/LibreDWG/libredwg/10b7458c1c17fba77abf55e6b04466af2bd62b28/test/test-data/${path}` });
 
+// IFC test models from the web-ifc repository, at the pinned commit. Used for testing only.
+const webIfc = 'https://raw.githubusercontent.com/ThatOpen/engine_web-ifc/43189a7d65cd6e471d3fb674939dd1844ee46ac6/tests/ifcfiles/public';
+
 const files = [
+  { dir: 'ifc', name: 'IfcOpenHouse_IFC4.ifc', url: `${webIfc}/IfcOpenHouse_IFC4.ifc`, sha256: '71c9466bf02306be' },
+  { dir: 'ifc', name: 'AC20-FZK-Haus.ifc', url: `${webIfc}/AC20-FZK-Haus.ifc`, sha256: '70cc8ff245fc0894' },
+  { dir: 'ifc', name: 'KIT-Simple-Road-Test-Web-IFC4x3_RC2.ifc', url: `${webIfc}/KIT-Simple-Road-Test-Web-IFC4x3_RC2.ifc`, sha256: '0d454882ab1a7d2a' },
+  { dir: 'ifc', name: 'duplex.ifc', url: `${webIfc}/duplex.ifc`, sha256: 'b347a2c8aa8fff6d' },
+  { dir: 'ifc', name: 'schependomlaan.ifc', url: `${webIfc}/schependomlaan.ifc`, sha256: '2c3565ca1904f2aa' },
+  { dir: 'ifc', name: 'ISSUE_098_R8_F1_MAB_AR_M3_XX_XXX_MO_7000.ifc', url: `${webIfc}/ISSUE_098_R8_F1_MAB_AR_M3_XX_XXX_MO_7000.ifc`, sha256: '08ab44c7a0e68efe' },
   ...['example_r13.dwg', 'example_r14.dwg', 'example_2000.dwg', 'example_2004.dwg', 'example_2007.dwg', 'example_2010.dwg', 'example_2013.dwg', 'example_2018.dwg', '2000/Cone.dwg', '2000/TS1.dwg', '2004/HatchG.dwg', '2004/Surface.dwg', '2018/Dynblocks.dwg', 'example_2000.dxf', 'example_2004.dxf', 'example_2007.dxf', 'example_2010.dxf', 'example_2013.dxf', 'example_2018.dxf', 'example_r12.dxf', '2000/HatchEdges.dxf', '2000/Inserts.dxf', '2000/OcsEntities.dxf'].map(libredwg),
   ...['block.step', 'bearing-housing.step', 'assembly.step', 'inch-block.step', 'open-surface.step', 'box.iges', 'box.stl', 'box.obj', 'box.glb', 'fixture-plate.dxf'].map(cad),
   khronos('Box', 'glTF-Embedded', 'Box.gltf'),
@@ -29,6 +38,7 @@ const files = [
   { dir: 'revit', name: 'Column_Square_Tollerance.rfa', url: `${magnetar}/fd755e18cec40ed016d06b082f420d796571fef1/Revit/Families/Structural%20Columns/Column_Square_Tollerance.rfa`, sha256: '7fc2c31851d25c66' },
   { dir: 'revit', name: 'familyDocumentTests.rfa', url: `${dynamo}/FamilyDocument/familyDocumentTests.rfa`, sha256: '43396c7fd8678864' },
   { dir: 'revit', name: 'RE1-Architecture.rvt', url: 'https://raw.githubusercontent.com/Drshelden/IFC-ECS/main/data/RE1/RE1-Architecture.rvt', sha256: '4a78bdd68e7f4dd7' },
+  { dir: 'revit-ref', name: 'RE1-Architecture.ifc', url: 'https://raw.githubusercontent.com/Drshelden/IFC-ECS/main/data/RE1/RE1-Architecture.ifc', sha256: 'a9b5d36677aa6a8b' },
   { dir: 'revit', name: 'RE1-Mechanical.rvt', url: 'https://raw.githubusercontent.com/Drshelden/IFC-ECS/main/data/RE1/RE1-Mechanical.rvt', sha256: 'd559720177aa0ec4' },
 ];
 

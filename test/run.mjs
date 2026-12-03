@@ -42,6 +42,7 @@ const cases = [
   { files: [negative('garbage.obj', 'not an obj')], expect: 'error' },
   { files: [negative('garbage.rvt', 'not a revit file')], expect: 'error' },
   { files: [negative('model.ifc', 'ISO-10303-21;')], expect: 'error' },
+  ...['revit-ref/RE1-Architecture.ifc', 'ifc/IfcOpenHouse_IFC4.ifc', 'ifc/AC20-FZK-Haus.ifc', 'ifc/KIT-Simple-Road-Test-Web-IFC4x3_RC2.ifc', 'ifc/duplex.ifc'].map((f) => ({ files: [f], expect: 'shown' })),
   { files: [negative('empty.stl', '')], expect: 'error' },
   ...(withRevit ? [
     ...['revit/Revit_IFC5_Einhoven.rvt', 'revit/2024_Core_Interior.rvt', 'revit/RE1-Architecture.rvt', 'revit/RE1-Mechanical.rvt'].map((f) => ({ files: [f], expect: 'shown' })),
