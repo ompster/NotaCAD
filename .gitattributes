@@ -12,3 +12,4 @@ third_party/** -text
 *.glb binary
 *.ktx2 binary
 *.bin binary
+*.mp4 binary

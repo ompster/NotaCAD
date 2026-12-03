@@ -2,48 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>NotaCAD: an offline CAD and BIM viewer for Windows</title>
-<meta name="description" content="Open DWG, DXF, Revit, STEP, IGES, STL, OBJ and glTF files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.">
+<meta name="description" content="Open DWG, DXF, IFC, Revit, STEP, IGES, STL, OBJ and glTF files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="img/logo.png" alt="NotaCAD" width="158" height="38">
-    <nav aria-label="Page"><a href="#formats">Formats</a><a href="#features">What it does</a><a href="#download">Download</a></nav>
-  </header>
+<header>
+  <img src="img/logo.png" alt="NotaCAD" width="158" height="38">
+  <nav aria-label="Page"><a href="#see">See it work</a><a href="#features">Features</a><a href="#download">Download</a></nav>
+</header>
 
-  <main>
-    <div class="hero">
-      <h1>Open the drawing.<br><em>Skip the CAD suite.</em></h1>
-      <p>NotaCAD shows CAD and BIM files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-setup.exe">Download for Windows</a>
-        <a class="button plain" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a>
+<main>
+  <div class="hero">
+    <h1>Open the drawing.<span>Skip the CAD suite.</span></h1>
+    <p>NotaCAD shows CAD and BIM files on your own computer. Look around, check sizes, cut a section. Nothing is uploaded.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-setup.exe">Download for Windows</a>
+      <a class="button plain" href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a>
+    </div>
+    <p class="cue">Scroll to cut a building open</p>
+  </div>
+
+  <section class="walk" id="see" aria-label="See it work">
+    <div class="pin">
+      <div class="steps">
+        <div class="step on"><h2>Cut it open</h2><p>Drag one slider and a section plane moves through the model.</p></div>
+        <div class="step"><h2>Clear the way</h2><p>Switch off walls, slabs or layers to see what is behind them.</p></div>
+        <div class="step"><h2>Measure it</h2><p>Click two points. The distance snaps to corners, and overall sizes stay on screen.</p></div>
+      </div>
+      <div class="stage">
+        <video class="on" data-scrub="media/section.mp4" poster="media/section.webp" width="1280" height="800" muted playsinline aria-label="A section plane cutting through a model of an apartment"></video>
+        <video data-scrub="media/parts.mp4" poster="media/parts.webp" width="1280" height="800" muted playsinline aria-label="Slabs and walls of the apartment being switched off and on"></video>
+        <video data-scrub="media/measure.mp4" poster="media/measure.webp" width="1280" height="800" muted playsinline aria-label="Measuring 74 millimetres across the base of a bearing housing"></video>
+        <div class="bar"></div>
       </div>
     </div>
+  </section>
 
-    <img class="screen" src="img/hero.webp" width="1800" height="1140" alt="NotaCAD showing a Revit model of an apartment, with rulers along its width, height and depth">
-
-    <ul id="formats" class="formats" aria-label="File formats it opens"><li>DWG</li><li>DXF</li><li>RVT</li><li>RFA</li><li>STEP</li><li>IGES</li><li>STL</li><li>OBJ</li><li>glTF</li><li>GLB</li></ul>
-    <p class="caveat">Revit projects are partly reconstructed, and the Revit families tested show only their saved picture. 3D solids in DWG and DXF are approximate.</p>
-
-    <div id="features" class="features">
-      <article><img src="img/sizes.webp" width="720" height="468" alt="A bearing housing with rulers" loading="lazy"><div><h2>Check sizes</h2><p>Overall dimensions, rulers, and point to point measuring that snaps to corners.</p></div></article>
-      <article><img src="img/drawings.webp" width="720" height="468" alt="A 2D drawing of hatch patterns" loading="lazy"><div><h2>Read drawings</h2><p>DWG and DXF by layer. Switch off what you do not need, or cut a section through a model.</p></div></article>
-      <article><img src="img/lamp.webp" width="720" height="468" alt="A textured model of a stained glass lamp" loading="lazy"><div><h2>Works offline</h2><p>No account, no upload, no tracking. Sample files are built in, so you can try it straight away.</p></div></article>
+  <section class="more" id="features">
+    <h2 class="rise">Everything you need to look.</h2>
+    <div class="mosaic">
+      <article class="tile w4 rise"><video src="media/orbit.mp4" data-loop loop preload="none" poster="media/orbit.webp" width="1280" height="800" muted playsinline aria-label="An apartment model turning"></video><div><h3>Buildings, from every side</h3><p>Orbit, pan and zoom IFC and Revit models, with rulers on all three axes.</p></div></article>
+      <article class="tile dark say w2 rise"><h3>Works with the cable pulled out.</h3><p>No account, no upload, no tracking. The viewer is blocked from reaching the internet, and sample files are built in.</p></article>
+      <article class="tile w3 rise"><img src="media/drawing.webp" width="1600" height="1000" alt="A dimensioned drawing of a fixture plate in NotaCAD, with its layers listed" loading="lazy"><div><h3>Drawings by layer</h3><p>DWG and DXF, with hatches, text and layer switches.</p></div></article>
+      <article class="tile w3 rise"><video src="media/lamp.mp4" data-loop loop preload="none" poster="media/lamp.webp" width="1280" height="800" muted playsinline aria-label="A textured model of a stained glass lamp turning"></video><div><h3>Textured models too</h3><p>glTF and GLB with glass and materials, plus STEP, IGES, STL and OBJ.</p></div></article>
+      <article class="tile dark wide w6 rise"><video src="media/blueprint.mp4" data-loop loop preload="none" poster="media/blueprint.webp" width="1280" height="800" muted playsinline aria-label="The apartment model in the blueprint theme"></video><div><h3>Two looks</h3><p>A light studio, or blueprint. One button switches.</p></div></article>
     </div>
+  </section>
 
-    <section id="download" aria-labelledby="download-title">
-      <h2 id="download-title">Download</h2>
+  <section class="formats" aria-label="File formats it opens">
+    <ul class="chips rise"><li>DWG</li><li>DXF</li><li>IFC</li><li>RVT</li><li>RFA</li><li>STEP</li><li>IGES</li><li>STL</li><li>OBJ</li><li>glTF</li><li>GLB</li></ul>
+    <p class="caveat">IFC exports are the most reliable way to see a Revit model, and what cannot be drawn is listed. Revit projects opened directly may be incomplete, and the Revit families tested show only their saved picture. 3D solids in DWG and DXF are approximate.</p>
+  </section>
+
+  <section class="get" id="download" aria-labelledby="download-title">
+    <h2 id="download-title">Download</h2>
       <ul class="files">
         <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-setup.exe">Windows installer</a><span>Installs for you only, no admin rights. About 31 MB.</span></li>
         <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-portable.exe">Portable app</a><span>One .exe that runs without installing. About 32 MB.</span></li>
-        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a><span>One HTML file. Save it, then open it in Edge or Chrome. About 65 MB.</span></li>
+        <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD.html">Browser version</a><span>One HTML file. Save it, then open it in Edge or Chrome. About 76 MB.</span></li>
         <li><a href="https://github.com/ompster/NotaCAD/releases/latest/download/NotaCAD-source.zip">Source code</a><span>Everything this version was built from.</span></li>
       </ul>
       <div class="note">
@@ -51,13 +73,12 @@
         <p>The app is not code signed, so Windows may warn you the first time. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
         <p>The app needs Windows 10 or 11 and uses Microsoft's WebView2, which the installer fetches if your PC does not have it.</p>
       </div>
-    </section>
-  </main>
+  </section>
+</main>
 
-  <footer>
+<footer>
     <p>NotaCAD 1.0.0 by Nathan Ash. Open source under the <a href="https://github.com/ompster/NotaCAD/blob/main/LICENSE">GNU GPL version 3</a>, with no warranty. <a href="https://github.com/ompster/NotaCAD">Code on GitHub</a>.</p>
     <p>Not affiliated with or endorsed by Autodesk. Product and format names belong to their owners. Lamp model: "Stained Glass Lamp" &copy; 2021 Wayfair, by Eric Chadwick, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-  </footer>
-</div>
+</footer>
 </body>
 </html>
