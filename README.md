@@ -62,6 +62,16 @@ Then:
 
 `dwg-pin.json` and `ifc-pin.json` pin the DWG and IFC readers; the build fails if an installed package differs.
 
+### Getting an IFC file from Revit
+The export is made in Revit, so ask whoever sent the `.rvt`.
+
+1. Open the project, then File, Export, IFC.
+2. Pick the "IFC2x3 Coordination View 2.0" setup. An IFC4 setup should also work.
+3. To send only what one view shows, open a 3D view first, then Modify setup, Additional Content, "Export only elements visible in view".
+4. Keep the file type as plain `.ifc`, then Export. NotaCAD does not open zipped or XML IFC, so extract a zipped file first.
+
+Names can differ a little between Revit versions. These steps were not run here: no copy of Revit was used.
+
 ### Revit and IFC compared
 On the RE1 apartment (Revit 2025 `.rvt` and Autodesk Revit's own IFC2X3 export of it, from Drshelden/IFC-ECS), both views have the same overall size, 4.6937 x 3.55 x 9.359 m. The IFC view draws every element the export gives a shape (72). The direct `.rvt` view is drawn from the reader's own IFC export, which cuts door openings out of walls (its glTF export does not; that is the fallback when any element would be lost). Compared element by element on overall extents and volume, 65 of the 72 agree within 5 mm and 3%. The 7 that differ are 2 chairs left as plain boxes, 4 walls that run 15 mm or 115 mm longer, and 1 wall with about 0.06 cubic metres more material. Some colours differ, such as a balcony that is glass in the IFC and solid in the `.rvt` view.
 

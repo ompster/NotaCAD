@@ -59,6 +59,17 @@
   <section class="formats" aria-label="File formats it opens">
     <ul class="chips rise"><li>DWG</li><li>DXF</li><li>IFC</li><li>RVT</li><li>RFA</li><li>STEP</li><li>IGES</li><li>STL</li><li>OBJ</li><li>glTF</li><li>GLB</li></ul>
     <p class="caveat">IFC exports are the most reliable way to see a Revit model, and what cannot be drawn is listed. Revit projects opened directly may be incomplete, and the Revit families tested show only their saved picture. 3D solids in DWG and DXF are approximate.</p>
+    <details class="howto">
+      <summary>How to get an IFC file from Revit</summary>
+      <p>The export is made in Revit, so ask whoever sent you the .rvt file.</p>
+      <ol>
+        <li>Open the project, then choose <strong>File</strong>, <strong>Export</strong>, <strong>IFC</strong>.</li>
+        <li>Pick the <strong>IFC2x3 Coordination View 2.0</strong> setup. An IFC4 setup should also work.</li>
+        <li>To send only what one view shows, open a 3D view first, then choose <strong>Modify setup</strong>, <strong>Additional Content</strong>, <strong>Export only elements visible in view</strong>.</li>
+        <li>Keep the file type as plain <strong>.ifc</strong>, then choose <strong>Export</strong>. If you zip it to send it, extract it before opening.</li>
+      </ol>
+      <p>Names can differ a little between Revit versions.</p>
+    </details>
   </section>
 
   <section class="get" id="download" aria-labelledby="download-title">

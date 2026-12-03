@@ -81,6 +81,11 @@ h1 span { display: block; color: var(--blue); }
 .chips li:nth-child(3n) { animation-delay: .2s; }
 @keyframes pop { from { transform: scale(.6); } }
 .caveat { max-width: 46em; margin: 0 auto; text-align: center; font-size: 15px; color: var(--muted); }
+.howto { max-width: 46em; margin: 22px auto 0; padding: 14px 24px; border-radius: 16px; background: #fff; box-shadow: var(--lift); font-size: 15px; }
+.howto summary { font-weight: 700; cursor: pointer; }
+.howto p { margin-top: 10px; color: var(--muted); }
+.howto ol { margin: 10px 0 0; padding-left: 1.3em; }
+.howto li + li { margin-top: 6px; }
 
 .get { max-width: 800px; margin: 0 auto; padding: 12vh 5vw 8vh; }
 .get > h2 { margin-bottom: 30px; }
