@@ -2,7 +2,7 @@
 
 A single HTML file that opens CAD and BIM files in Edge or Chrome with no internet connection.
 
-Download it from the [releases page](https://github.com/ompster/NotaCAD/releases/latest), or see the [website](https://ompster.github.io/NotaCAD/) (served from `docs/`; its clips and pictures come from `node scripts/make-site-media.mjs`, which needs ffmpeg).
+Download it from the [releases page](https://github.com/ompster/NotaCAD/releases/latest), or see the [website](https://ompster.github.io/NotaCAD/) (published by `.github/workflows/pages.yml` from `docs/`, with the viewer from the latest release at `app/`; its clips and pictures come from `node scripts/make-site-media.mjs`, which needs ffmpeg).
 
 Build output: `dist/NotaCAD.html`. Double-click it, then drop a file on the page.
 

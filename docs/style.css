@@ -28,7 +28,8 @@ h1 span { display: block; color: var(--blue); }
 .button:hover { background: var(--blue-dark); transform: translateY(-2px); }
 .button.plain { background: #fff; color: var(--ink); box-shadow: var(--lift); }
 .button.plain:hover { background: #f5f7fb; }
-.hero .cue { margin-top: 34px; font-size: 14px; }
+.hero .size { margin: 16px auto 0; font-size: 14px; }
+.hero .cue { margin-top: 28px; font-size: 14px; }
 
 /* Without scripts the three steps and their clips simply stack. */
 .steps, .stage { max-width: 1100px; margin: 0 auto; }
